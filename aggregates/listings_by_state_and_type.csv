@@ -1,0 +1,74 @@
+state_code,state,property_type,listings
+01,Aguascalientes,Not stated,12
+02,Baja California,Not stated,34
+02,Baja California,Vivienda,15
+03,Baja California Sur,Not stated,22
+03,Baja California Sur,Vivienda,11
+04,Campeche,Not stated,32
+04,Campeche,Vivienda,18
+05,Coahuila,Not stated,28
+05,Coahuila,Vivienda,1
+06,Colima,Vivienda,3
+07,Chiapas,Not stated,145
+07,Chiapas,Vivienda,3
+08,Chihuahua,Not stated,11
+08,Chihuahua,Terreno,2
+09,Ciudad de México,Not stated,155
+09,Ciudad de México,Vivienda,38
+09,Ciudad de México,Departamento,1
+10,Durango,Not stated,15
+10,Durango,Vivienda,8
+10,Durango,Casa,2
+11,Guanajuato,Not stated,55
+11,Guanajuato,Vivienda,23
+11,Guanajuato,Otro,1
+11,Guanajuato,Terreno,1
+12,Guerrero,Not stated,28
+12,Guerrero,Vivienda,4
+13,Hidalgo,Not stated,6
+13,Hidalgo,Vivienda,3
+13,Hidalgo,Casa,1
+14,Jalisco,Not stated,225
+14,Jalisco,Vivienda,23
+14,Jalisco,Casa,1
+15,Estado de México,Not stated,1420
+15,Estado de México,Vivienda,214
+15,Estado de México,Departamento,2
+16,Michoacán,Not stated,35
+16,Michoacán,Vivienda,1
+17,Morelos,Not stated,22
+17,Morelos,Vivienda,4
+18,Nayarit,Not stated,217
+19,Nuevo León,Not stated,40
+19,Nuevo León,Vivienda,14
+20,Oaxaca,Not stated,23
+20,Oaxaca,Vivienda,1
+21,Puebla,Not stated,89
+21,Puebla,Vivienda,11
+21,Puebla,Casa,1
+22,Querétaro,Not stated,40
+22,Querétaro,Vivienda,12
+23,Quintana Roo,Not stated,747
+23,Quintana Roo,Vivienda,83
+23,Quintana Roo,Casa,1
+23,Quintana Roo,Terreno,1
+24,San Luis Potosí,Not stated,37
+24,San Luis Potosí,Terreno,1
+25,Sinaloa,Vivienda,59
+25,Sinaloa,Not stated,55
+26,Sonora,Not stated,102
+26,Sonora,Vivienda,21
+27,Tabasco,Not stated,76
+27,Tabasco,Terreno,1
+28,Tamaulipas,Not stated,77
+28,Tamaulipas,Vivienda,42
+29,Tlaxcala,Not stated,29
+29,Tlaxcala,Vivienda,2
+30,Veracruz,Not stated,285
+30,Veracruz,Vivienda,1
+31,Yucatán,Not stated,6
+31,Yucatán,Vivienda,2
+32,Zacatecas,Not stated,8
+32,Zacatecas,Vivienda,1
+,Not stated,Casa,1
+,Not stated,Not stated,1
