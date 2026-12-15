@@ -1,6 +1,8 @@
 # Mexico foreclosed real estate, bank D (July 2026): sample and aggregates
 
-4,712 offers of a development bank's portfolio in Mexico, from two of its sales channels, collected July 11, 2026, with INEGI municipality codes and quality flags. This dataset is a free trailer of that table: a 90-row sample, listing counts by state, operation and property type, a coverage map in 0.1° cells, and the data dictionary.
+**This sample: 424 rows of 4,712 (9.00 %). The aggregates cover all 4,712 rows.**
+
+4,712 offers of a development bank's portfolio in Mexico, from two of its sales channels, collected July 11, 2026, with INEGI municipality codes and quality flags. This dataset is a free trailer of that table: a 424-row sample, listing counts by state, operation and property type, a coverage map in 0.1° cells, price statistics, and the data dictionary.
 
 64% of the rows are rights assignments (a legal position over a debt or an adjudication, not title to the property), and only 7 rows have a price.
 
@@ -10,12 +12,36 @@
 
 | File | What it is |
 |---|---|
-| `sample.csv` | 90 rows drawn at random for this copy from the full file. It is a small sample |
+| `sample.csv` | 424 records drawn for this copy from a common 472-row group stratified by state; not representative of the file |
+| `sample.parquet` | The same 424 rows as `sample.csv`, typed (Parquet) |
 | `aggregates/listings_by_state_and_operation.csv` | Records per state (with INEGI state keys) and operation, counted on the full file |
 | `aggregates/listings_by_state_and_type.csv` | Records per state (with INEGI state keys) and property type, counted on the full file |
 | `aggregates/coverage_cells_0_1_degree.csv` | One row per 0.1° cell with 25 records or more, named by its centre: a size class for all records, for sale and for rent (classes 1 to 9 start at 25, 50, 100, 250, 500, 1,000, 2,500, 5,000, 10,000 records; 0 means fewer than 25). No counts, prices or exact coordinates; records without coordinates and cells that are almost a single point are left out |
+| `aggregates/prices_by_state_municipality_type_operation.csv` | Listings, and 25th percentile, median and 75th percentile of the asking price, by state, municipality, property type, operation, sale instrument and currency, plus the median price per square meter where the area is reliable, computed on all 4,712 rows of the file; cells with fewer than 10 rows are left out |
+| `aggregates/omitted_cells_summary.csv` | Cells published and cells left out (fewer than 10 rows), and the rows they hold, for each of the price and coverage files above |
 | `data_dictionary.csv` | Each column: type, meaning and share of rows of the full file with a value |
 | `LICENSE.txt`, `CHANGELOG.md`, `manifest.sha256` | Sample license, version history and file checksums |
+
+## How the sample was drawn
+
+- A common group of 472 rows is drawn once from the 4,712 eligible rows. Its size is 10 % of the 4,712 rows of the file.
+- Stratified by state (33 strata in the file, 33 of them in the group): half of the rows follow each stratum's share of the file and half are split equally across strata, so small strata are over-represented (the smallest stratum with rows holds 2 in the group). Within a stratum rows are drawn at random with the fixed seed 2612147.
+- Each channel publishes a different 424 of the 472 rows of the group (90 %), with a row identifier of its own. No row was invented or altered.
+- `sample.parquet` holds the same rows as `sample.csv`, typed (numbers as numbers; codes, dates and identifiers as text).
+- In this copy 26 rows repeat another row of the copy in every column except the identifier: the source already repeated them, and the sample keeps them as they are.
+
+## Aggregates computed on all rows
+
+The files in `aggregates/` are computed on all 4,712 rows of the file, not on the sample. Cells with fewer than 10 rows are left out of the tables listed below, because a median over so few rows is not reliable. `omitted_cells_summary.csv` gives the number of cells and rows left out of each file.
+
+- `prices_by_state_municipality_type_operation.csv`: state x municipality x property type x operation x sale instrument x currency, with the number of listings, the number with a usable price, the 25th percentile, median and 75th percentile of the asking price and the median price per square meter. The municipality is taken from `location_municipality_code / location_municipality`; "Not stated" is the group without one.
+- `sale_instrument` says what is offered: `property` is the property itself and `rights_assignment` is an assignment of rights. A rights assignment is not the property: the buyer takes over a legal position on a debt, a lawsuit or an adjudication, without title to the property. The price of a `rights_assignment` row is the price published for that assignment, not the price of the property.
+- In this file 3,034 of the 4,712 rows (64 %) are rights assignments and 1,678 are properties. The price tables keep them apart, in `sale_instrument`, and never mix them in a statistic. 7 rows have a usable price: 7 for properties and 0 for rights assignments.
+- A price is usable when it is above zero and none of these flags is set: `flag_no_price`, `flag_price_low`, `flag_price_high`. The price per square meter also needs an area above zero in `area_built_m2` and none of `flag_area_anomaly`. Flagged values are not corrected in the sample.
+- Currency is never mixed: every price statistic is computed per currency. Percentiles use linear interpolation; the median price per square meter is shown only where the area is reliable.
+- Amounts are rounded to whole numbers (halves up).
+- `prices_by_state_municipality_type_operation.csv`: 80 cells published; 313 cells with fewer than 10 rows are left out, which hold 786 of the 4,712 rows counted (16.68 %). Where fewer than 10 rows have a usable price, `priced_listings` and the price statistics of the cell are left blank; likewise `area_priced_listings` and the price per square meter where fewer than 10 rows have a usable area.
+- `omitted_cells_summary.csv` repeats these counts. The earlier count and map aggregates are unchanged.
 
 ## Coverage of the full file
 
@@ -44,7 +70,7 @@ Full provenance, including the source's name and how the data was collected, is 
 - The bank points to five sales channels; three were not collected. 725 rows are in litigation.
 - The sample has 60 of the 62 columns of the full file: it leaves out the column that says which sales channel each row comes from and a cross-reference to another file of the same collection.
 - A fixed-date file: it is not updated and there are no later deliveries.
-- The sample is small: use it to see the data, not to estimate prices or shares.
+- The sample is stratified and over-represents small states: it is not representative. Use it to see the data; use the aggregates, computed on all rows, for proportions and prices.
 
 ## License
 
@@ -52,4 +78,4 @@ Noctivel grants you a free, non-exclusive license to download this sample and us
 
 ## Citation
 
-Noctivel (2026). Mexico foreclosed real estate, bank D: sample and aggregates. Version v2026.12.
+Noctivel (2026). Mexico foreclosed real estate, bank D: sample and aggregates. Version v2026.12.2.
